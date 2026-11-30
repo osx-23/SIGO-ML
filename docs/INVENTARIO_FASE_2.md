@@ -1,0 +1,4 @@
+# Pronóstico de inventario (experimental)
+El endpoint interno POST /internal/v1/inventario/predecir recibe series mensuales agregadas del backend (sin datos personales), con token interno. No usa CSV de demostración ni altera el modelo de asistencia.
+Solo meses cerrados, consecutivos, hasta 24. Con menos de tres meses no hay predicción. Con tres a siete se usa promedio móvil (no ML). Desde ocho, Ridge con rezagos de tres meses se compara contra promedio móvil mediante validación temporal de hasta tres meses; gana el menor MAE. El MAE corresponde a un paso mensual, no al pronóstico recursivo a dos meses. Es una evaluación inicial, no una garantía de exactitud.
+El backend construye un proxy a partir de conteos y movimientos trazables; nunca asumir que es consumo real medido. La recomendación se calcula en backend y requiere revisión humana. Sin datos adecuados o stock verificado no se recomienda comprar.

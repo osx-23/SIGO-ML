@@ -27,3 +27,7 @@ def ready():
 )
 def predecir_asistencia(request: PrediccionAsistenciaRequest):
     return predict(request)
+
+
+from app.api.inventory import router as inventory_router
+app.include_router(inventory_router)
